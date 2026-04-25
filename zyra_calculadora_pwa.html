@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ZYRA">
+<meta name="theme-color" content="#f0ede8">
+<title>ZYRA — Fluxo Imobiliário</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --gold:#b07d4a;--gold-h:#9a6a38;
+  --bg:#f0ede8;--card:#ffffff;--border:#ddd8d0;
+  --text:#1a1a18;--text2:#6b6358;--text3:#a89f94;
+  --input-bg:#faf9f7;--input-border:#ccc8c0;
+  --sub-title:#b07d4a;--tab-active-bg:#b07d4a;--tab-active-txt:#fff;
+  --tab-idle-bg:#fff;--tab-idle-txt:#888;--pfill:#b07d4a;
+  --resta-ok:#0d6e4f;--resta-warn:#b45309;--resta-over:#b91c1c;
+  --modal-bg:#fff;--overlay:rgba(20,18,15,.45);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+[data-theme="dark"]{
+  --bg:#0a1a16;--card:#0e2420;--border:#1a3830;
+  --text:#f0ede8;--text2:#c8b99a;--text3:#7a9088;
+  --input-bg:#0b1e1a;--input-border:#1e4038;
+  --sub-title:#c8965e;--tab-active-bg:#b07d4a;--tab-active-txt:#fff;
+  --tab-idle-bg:#0e2420;--tab-idle-txt:#7a9088;--pfill:#b07d4a;
+  --resta-ok:#2ecc8a;--resta-warn:#e8a958;--resta-over:#e05555;
+  --modal-bg:#0e2420;--overlay:rgba(0,0,0,.7);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font-family:system-ui,-apple-system,'Helvetica Neue',sans-serif;font-size:13px;color:var(--text);background:var(--bg);transition:background .25s,color .25s}
+
+/* ===== HEADER ===== */
+.z-header{background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;transition:background .25s,border-color .25s;position:sticky;top:0;z-index:50}
+.z-logo{display:flex;flex-direction:column;gap:3px;cursor:default}
+.z-logo-sub{font-size:7.5px;letter-spacing:.22em;color:var(--gold);font-weight:500;text-transform:uppercase}
+.z-actions{display:flex;gap:6px;align-items:center}
+.z-btn{height:32px;padding:0 10px;border:1px solid var(--border);border-radius:7px;background:transparent;color:var(--text2);cursor:pointer;font-size:11px;font-weight:500;display:flex;align-items:center;gap:5px;font-family:inherit;transition:all .15s;letter-spacing:.03em}
+.z-btn:hover{border-color:var(--gold);color:var(--gold)}
+.z-btn svg{width:13px;height:13px;flex-shrink:0}
+
+/* ===== MOBILE NAV TABS ===== */
+.m-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);z-index:50;padding-bottom:var(--safe-bottom)}
+.m-nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;font-size:10px;color:var(--text3);cursor:pointer;gap:3px;border:none;background:none;font-family:inherit;transition:color .15s}
+.m-nav-tab.on{color:var(--gold)}
+.m-nav-tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){
+  .m-nav{display:flex}
+  body{padding-bottom:calc(60px + var(--safe-bottom))}
+}
+
+/* ===== SECTIONS (mobile) ===== */
+.m-section{display:block}
+@media(max-width:640px){
+  .m-section{display:none}
+  .m-section.on{display:block}
+}
+
+/* ===== LAYOUT ===== */
+.z-wrap{max-width:980px;margin:0 auto;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.left-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.right-col{width:226px;flex-shrink:0;position:sticky;top:62px}
+@media(max-width:640px){
+  .z-wrap{flex-direction:column;padding:10px 12px}
+  .right-col{width:100%;position:static}
+}
+
+/* ===== CARDS ===== */
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;transition:background .25s,border-color .25s}
+.card-title{font-size:9px;font-weight:600;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11px;color:var(--text2)}
+input[type=text],input[type=number]{width:100%;height:36px;padding:0 9px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;transition:border-color .15s,background .25s,color .25s;-webkit-appearance:none;appearance:none}
+input[type=text]:focus,input[type=number]:focus{outline:none;border-color:var(--gold)}
+input::placeholder{color:var(--text3)}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+.slider-wrap{display:flex;align-items:center;gap:8px;margin-top:2px}
+.slider-wrap input[type=range]{flex:1;accent-color:var(--gold)}
+.sv{font-size:12px;font-weight:600;color:var(--text);min-width:30px;text-align:right}
+.sub-hint{font-size:10px;color:var(--text3);margin-top:3px}
+.sep{height:1px;background:var(--border);margin:10px 0}
+.sub-title{font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--sub-title);text-transform:uppercase;margin-bottom:8px}
+
+/* ===== TABS ===== */
+.tabs{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px}
+.tab-btn{flex:1;height:32px;border:none;background:var(--tab-idle-bg);color:var(--tab-idle-txt);font-size:12px;cursor:pointer;font-family:inherit;font-weight:400;transition:all .15s}
+.tab-btn.on{background:var(--tab-active-bg);color:var(--tab-active-txt);font-weight:600}
+.sim-block{display:none}.sim-block.on{display:block}
+.sim-row{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0;border-bottom:1px solid var(--border)}
+.sim-row:last-child{border-bottom:none}
+.sim-k{font-size:11px;color:var(--text2)}
+.sim-v{font-size:14px;font-weight:600;color:var(--text)}
+
+/* ===== RIGHT PANEL ===== */
+.r-metric{margin-bottom:8px}
+.r-label{font-size:10px;color:var(--text2);margin-bottom:2px}
+.r-val{font-size:14px;font-weight:600;color:var(--text)}
+.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.pbar{height:3px;background:var(--border);border-radius:2px;overflow:hidden;margin:6px 0 3px}
+.pfill{height:100%;border-radius:2px;background:var(--pfill);transition:width .2s}
+.hint-xs{font-size:10px;color:var(--text3);margin-bottom:8px}
+.resta-box{background:var(--bg);border-radius:6px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--border)}
+.resta-label{font-size:10px;color:var(--text2);margin-bottom:2px}
+.resta-val{font-size:18px;font-weight:600}
+.resta-val.ok{color:var(--resta-ok)}
+.resta-val.warn{color:var(--resta-warn)}
+.resta-val.over{color:var(--resta-over)}
+.flow-sep{height:1px;background:var(--border);margin:8px 0}
+.flow-row{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border)}
+.flow-row:last-child{border-bottom:none}
+.fdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.fl{flex:1;font-size:11px;color:var(--text2);line-height:1.4}
+.fl-sub{font-size:10px;color:var(--text3)}
+.fr{text-align:right}
+.fr-v{font-size:11px;font-weight:600;color:var(--text)}
+.fr-p{font-size:10px;color:var(--text3)}
+.flow-total{display:flex;justify-content:space-between;padding-top:6px}
+.banco-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.banco-k{font-size:11px;color:var(--text2)}
+.banco-v{font-size:12px;font-weight:600;color:var(--text)}
+
+/* ===== DROPDOWN ===== */
+.dd-overlay{display:none;position:fixed;inset:0;z-index:100}
+.dd-overlay.open{display:block}
+.dropdown{position:fixed;top:52px;right:16px;background:var(--modal-bg);border:1px solid var(--border);border-radius:10px;min-width:230px;overflow:hidden;z-index:101;box-shadow:0 8px 32px rgba(0,0,0,.15);display:none}
+.dd-section{font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;padding:10px 14px 4px}
+.dd-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-size:12px;color:var(--text);transition:background .1s;border-top:1px solid var(--border)}
+.dd-item:first-of-type{border-top:none}
+.dd-item:hover{background:var(--bg)}
+.dd-item svg{width:14px;height:14px;color:var(--gold);flex-shrink:0}
+.dd-sep{height:1px;background:var(--border)}
+
+/* ===== SHEETS ===== */
+.page-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:200;align-items:flex-end;justify-content:center}
+.page-overlay.open{display:flex}
+.page-sheet{background:var(--modal-bg);border-radius:16px 16px 0 0;width:100%;max-width:680px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
+.sheet-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.sheet-head h2{font-size:14px;font-weight:600;color:var(--text);letter-spacing:.02em}
+.sheet-close{background:none;border:none;color:var(--text2);cursor:pointer;font-size:22px;line-height:1;padding:0 2px}
+.sheet-body{flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}
+
+/* ===== SAVE FORM ===== */
+.save-form label{font-size:11px;color:var(--text2);display:block;margin-bottom:4px}
+.save-form input{width:100%;height:40px;padding:0 10px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;margin-bottom:10px;-webkit-appearance:none}
+.save-form input:focus{outline:none;border-color:var(--gold)}
+.btn-gold{width:100%;height:42px;background:var(--gold);border:none;border-radius:7px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.btn-gold:hover{background:var(--gold-h)}
+.btn-ghost{width:100%;height:38px;background:transparent;border:1px solid var(--border);border-radius:7px;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;margin-top:6px}
+
+/* ===== PROPOSAL CARDS ===== */
+.prop-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.prop-card:last-child{margin-bottom:0}
+.prop-top{display:flex;justify-content:space-between;margin-bottom:6px}
+.prop-name{font-size:13px;font-weight:600;color:var(--text)}
+.prop-date{font-size:10px;color:var(--text3)}
+.prop-vals{display:flex;gap:14px;flex-wrap:wrap}
+.pv-k{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.pv-v{font-size:12px;font-weight:600;color:var(--gold)}
+.prop-del{background:none;border:none;color:var(--text3);cursor:pointer;font-size:11px;margin-top:6px;padding:0;text-decoration:underline}
+.prop-del:hover{color:var(--resta-over)}
+.empty-msg{text-align:center;padding:32px 0;color:var(--text3);font-size:12px}
+
+/* ===== ANALYTICS ===== */
+.an-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.an-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
+.an-k{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.an-v{font-size:22px;font-weight:700;color:var(--text)}
+.an-v.gold{color:var(--gold)}
+.an-sub{font-size:10px;color:var(--text3)}
+.an-list{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.an-list-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border)}
+.an-list-item:last-child{border-bottom:none}
+.an-li-name{font-size:12px;color:var(--text)}
+.an-li-val{font-size:12px;font-weight:600;color:var(--gold)}
+
+/* ===== EXPORT ===== */
+.exp-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:300;align-items:center;justify-content:center;padding:16px}
+.exp-overlay.open{display:flex}
+.exp-box{background:#fff;border-radius:12px;width:100%;max-width:460px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.2);max-height:90vh;display:flex;flex-direction:column}
+.exp-head{padding:12px 16px;border-bottom:1px solid #e5e0d8;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.exp-head h3{font-size:13px;font-weight:600;color:#1a1a18}
+.exp-close{background:none;border:none;color:#888;cursor:pointer}
+.exp-close svg{width:17px;height:17px;display:block}
+#pdfContent{padding:28px 28px 24px;background:#fff;font-family:system-ui,sans-serif;overflow-y:auto}
+.pdf-logo-row{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.pdf-sub{font-size:7px;letter-spacing:.2em;color:#b07d4a;text-transform:uppercase}
+.pdf-line{height:1px;background:#ddd8d0;margin:14px 0}
+.pdf-section{font-size:8px;font-weight:700;letter-spacing:.16em;color:#b07d4a;text-transform:uppercase;margin-bottom:10px}
+.pdf-row{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;border-bottom:1px solid #f0ede8}
+.pdf-row:last-child{border-bottom:none}
+.pdf-k{font-size:11px;color:#6b6358}
+.pdf-v{font-size:12px;font-weight:600;color:#1a1a18}
+.pdf-v.g{color:#b07d4a}
+.pdf-total-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:12px;border-top:2px solid #b07d4a}
+.pdf-total-k{font-size:11px;font-weight:600;color:#1a1a18}
+.pdf-total-v{font-size:17px;font-weight:700;color:#b07d4a}
+.pdf-nota{font-size:9px;color:#a89f94;margin-top:14px}
+.exp-actions{padding:12px 16px;display:flex;gap:8px;border-top:1px solid #e5e0d8;flex-shrink:0}
+.exp-btn{flex:1;height:40px;border-radius:7px;border:1px solid #ddd8d0;background:#fff;color:#1a1a18;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
+.exp-btn:hover{border-color:#b07d4a;color:#b07d4a}
+.exp-btn.primary{background:#b07d4a;border-color:#b07d4a;color:#fff}
+.exp-btn.primary:hover{background:#9a6a38}
+.exp-btn svg{width:13px;height:13px}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--card);padding:9px 18px;border-radius:20px;font-size:12px;font-weight:500;opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(min-width:641px){.toast{bottom:24px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="z-header">
+  <div class="z-logo">
+    <svg height="36" aria-label="ZYRA" style="display:block;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 329.249999"><g fill="currentColor"><g transform="translate(124.527519, 208.535712)"><path d="M 176.4375 -126.234375 L 176.4375 -112.6875 L 39.734375 -12.46875 L 176.4375 -12.46875 L 176.4375 0 L 19.859375 0 L 19.859375 -13.546875 L 156.75 -113.59375 L 19.859375 -113.59375 L 19.859375 -126.234375 Z"/></g><g transform="translate(356.399942, 208.535712)"><path d="M 38.640625 -126.234375 L 97.15625 -53.09375 L 99.140625 -53.09375 L 157.65625 -126.234375 L 174.453125 -126.234375 L 104.390625 -39.734375 L 104.390625 0 L 91.921875 0 L 91.921875 -39.546875 L 21.859375 -126.234375 Z"/></g><g transform="translate(586.466482, 208.535712)"><path d="M 19.859375 -53.09375 L 134.1875 -53.09375 C 138.28125 -53.09375 142.128906 -53.90625 145.734375 -55.53125 C 149.347656 -57.15625 152.507812 -59.320312 155.21875 -62.03125 C 157.925781 -64.738281 160.0625 -67.957031 161.625 -71.6875 C 163.195312 -75.425781 163.984375 -79.34375 163.984375 -83.4375 C 163.984375 -87.644531 163.195312 -91.554688 161.625 -95.171875 C 160.0625 -98.785156 157.925781 -101.972656 155.21875 -104.734375 C 152.507812 -107.503906 149.347656 -109.671875 145.734375 -111.234375 C 142.128906 -112.804688 138.28125 -113.59375 134.1875 -113.59375 L 19.859375 -113.59375 L 19.859375 -126.234375 L 134.1875 -126.234375 C 139.957031 -126.234375 145.429688 -125.117188 150.609375 -122.890625 C 155.785156 -120.660156 160.269531 -117.585938 164.0625 -113.671875 C 167.863281 -109.765625 170.875 -105.222656 173.09375 -100.046875 C 175.320312 -94.867188 176.4375 -89.332031 176.4375 -83.4375 C 176.4375 -77.53125 175.320312 -71.988281 173.09375 -66.8125 C 170.875 -61.632812 167.863281 -57.085938 164.0625 -53.171875 C 160.269531 -49.265625 155.785156 -46.195312 150.609375 -43.96875 C 145.429688 -41.75 139.957031 -40.640625 134.1875 -40.640625 L 116.84375 -40.640625 L 172.46875 0 L 151.875 0 L 96.078125 -40.640625 L 32.328125 -40.640625 L 32.328125 0 L 19.859375 0 Z"/></g><g transform="translate(806.059078, 208.535712)"><path d="M 105.828125 -126.234375 L 175.171875 0 L 160.90625 0 L 98.0625 -114.3125 L 35.390625 0 L 21.125 0 L 90.484375 -126.234375 Z"/></g></g></svg>
+    <div class="z-logo-sub">Inteligência de Fluxos Imobiliários</div>
+  </div>
+  <div class="z-actions">
+    <button class="z-btn" onclick="openExport()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Exportar
+    </button>
+    <button class="z-btn" id="menuBtn" onclick="toggleMenu()">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- DROPDOWN -->
+<div class="dd-overlay" id="ddOverlay" onclick="closeMenu()"></div>
+<div class="dropdown" id="dropdown">
+  <div class="dd-section">Proposta</div>
+  <div class="dd-item" onclick="closeMenu();openSheet('save')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    Salvar proposta
+  </div>
+  <div class="dd-item" onclick="closeMenu();openSheet('proposals')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    Propostas salvas
+  </div>
+  <div class="dd-item" onclick="closeMenu();openSheet('analytics')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Analytics
+  </div>
+  <div class="dd-sep"></div>
+  <div class="dd-section">Aparência</div>
+  <div class="dd-item" onclick="closeMenu();toggleTheme()">
+    <svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/></svg>
+    <span id="themeLabel">Modo escuro</span>
+  </div>
+</div>
+
+<!-- MAIN WRAP -->
+<div class="z-wrap">
+<div class="left-col">
+
+  <!-- IMÓVEL -->
+  <div class="card m-section on" id="sec-imovel">
+    <div class="card-title">Imóvel</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Valor do imóvel</label>
+        <input type="text" id="valorImovel" placeholder="R$ 0,00" oninput="fmtB(this);calc()" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>% de entrada (obras)</label>
+        <div class="slider-wrap">
+          <input type="range" id="pctEnt" min="0" max="100" step="1" value="30" oninput="g('pctV').textContent=this.value+'%';calc()">
+          <span class="sv" id="pctV">30%</span>
+        </div>
+        <div class="sub-hint">Entrada: <span id="hEnt">—</span> · Saldo: <span id="hSaldo">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRADA -->
+  <div class="card m-section on" id="sec-entrada">
+    <div class="card-title">Entrada — período de obras</div>
+    <div class="grid2" style="margin-bottom:10px">
+      <div class="field"><label>Ato (assinatura)</label><input type="text" id="ato" placeholder="R$ 0,00" oninput="fmtB(this);sM('ato');calc()" inputmode="numeric"></div>
+      <div class="field"><label>30 dias</label><input type="text" id="d30" placeholder="R$ 0,00" oninput="fmtB(this);sM('d30');calc()" inputmode="numeric"></div>
+    </div>
+    <div class="grid2" style="margin-bottom:10px">
+      <div class="field"><label>60 / 90 dias <span style="color:var(--text3)">(opc.)</span></label><input type="text" id="d6090" placeholder="R$ 0,00" oninput="fmtB(this);sM('d6090');calc()" inputmode="numeric"></div>
+      <div class="field"><label>Única / chaves</label><input type="text" id="chaves" placeholder="R$ 0,00" oninput="fmtB(this);sM('chaves');calc()" inputmode="numeric"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="sub-title">Parcelas mensais</div>
+    <div class="grid2" style="margin-bottom:10px">
+      <div class="field"><label>Quantidade</label><input type="number" id="qtdM" value="0" min="0" oninput="cM('mensal');calc()" inputmode="numeric"></div>
+      <div class="field"><label>Valor por parcela</label><input type="text" id="mensal" placeholder="automático" oninput="fmtB(this);sM('mensal');calc()" inputmode="numeric"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="sub-title">Parcelas semestrais</div>
+    <div class="grid2" style="margin-bottom:10px">
+      <div class="field">
+        <label>Quantidade (0–10)</label>
+        <div class="slider-wrap"><input type="range" id="qtdS" min="0" max="10" step="1" value="0" oninput="g('semV').textContent=this.value;cM('semestral');calc()"><span class="sv" id="semV">0</span></div>
+      </div>
+      <div class="field"><label>Valor por semestral</label><input type="text" id="semestral" placeholder="automático" oninput="fmtB(this);sM('semestral');calc()" inputmode="numeric"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="sub-title">Parcelas anuais</div>
+    <div class="grid2">
+      <div class="field">
+        <label>Quantidade (0–5)</label>
+        <div class="slider-wrap"><input type="range" id="qtdA" min="0" max="5" step="1" value="0" oninput="g('anuV').textContent=this.value;cM('anual');calc()"><span class="sv" id="anuV">0</span></div>
+      </div>
+      <div class="field"><label>Valor por anual</label><input type="text" id="anual" placeholder="automático" oninput="fmtB(this);sM('anual');calc()" inputmode="numeric"></div>
+    </div>
+  </div>
+
+  <!-- FINANCIAMENTO -->
+  <div class="card m-section on" id="sec-financ">
+    <div class="card-title">Financiamento</div>
+    <div class="grid2" style="margin-bottom:12px">
+      <div class="field"><label>Valor financiado</label><input type="text" id="financ" placeholder="automático" oninput="fmtB(this);sM('financ');calc()" inputmode="numeric"></div>
+      <div class="field">
+        <label>Prazo</label>
+        <div class="slider-wrap"><input type="range" id="prazo" min="0" max="3" step="1" value="2" oninput="updP();calc()"><span class="sv" id="prazoV">360m</span></div>
+        <div class="sub-hint" id="prazoA">30 anos</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn on" id="btnPrice" onclick="swTab('price')">Price</button>
+      <button class="tab-btn" id="btnSAC" onclick="swTab('sac')">SAC</button>
+    </div>
+    <div class="sim-block on" id="blkPrice">
+      <div class="sim-row"><span class="sim-k">Parcela fixa</span><span class="sim-v" id="pPrice">—</span></div>
+    </div>
+    <div class="sim-block" id="blkSAC">
+      <div class="field" style="margin-bottom:10px;max-width:160px">
+        <label>Taxa de juros anual (%)</label>
+        <input type="number" id="taxa" value="11.5" step="0.1" min="0" oninput="calc()" inputmode="decimal">
+      </div>
+      <div class="sim-row"><span class="sim-k">1ª parcela (maior)</span><span class="sim-v" id="sacP1">—</span></div>
+      <div class="sim-row"><span class="sim-k">Última parcela (menor)</span><span class="sim-v" id="sacPn">—</span></div>
+    </div>
+  </div>
+
+</div><!-- end left-col -->
+
+<!-- RIGHT COL / RESUMO -->
+<div class="right-col">
+  <div class="card m-section" id="sec-resumo">
+    <div class="card-title">Fluxo de pagamento</div>
+    <div class="r-metric"><div class="r-label">Valor do imóvel</div><div class="r-val" id="rImovel">—</div></div>
+    <div class="r-grid">
+      <div class="r-metric" style="margin-bottom:0"><div class="r-label">Entrada (obras)</div><div class="r-val" id="rEnt">—</div></div>
+      <div class="r-metric" style="margin-bottom:0"><div class="r-label">Financiamento</div><div class="r-val" id="rFinanc">—</div></div>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="hint-xs" id="pctH">0% da entrada alocada</div>
+    <div class="resta-box">
+      <div class="resta-label">Restante a alocar</div>
+      <div class="resta-val" id="rResta">R$ 0,00</div>
+    </div>
+    <div class="flow-sep"></div>
+    <div id="flowList"></div>
+    <div class="banco-row"><span class="banco-k">Parcela banco (est.)</span><span class="banco-v" id="rBanco">—</span></div>
+  </div>
+</div>
+
+</div><!-- end z-wrap -->
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="m-nav">
+  <button class="m-nav-tab on" id="ntab-imovel" onclick="showMTab('imovel')">
+    <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+    Imóvel
+  </button>
+  <button class="m-nav-tab" id="ntab-entrada" onclick="showMTab('entrada')">
+    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    Entrada
+  </button>
+  <button class="m-nav-tab" id="ntab-financ" onclick="showMTab('financ')">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+    Financ.
+  </button>
+  <button class="m-nav-tab" id="ntab-resumo" onclick="showMTab('resumo')">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M8 8h8M8 16h4"/></svg>
+    Resumo
+  </button>
+</nav>
+
+<!-- SHEET: SALVAR -->
+<div class="page-overlay" id="sheetSave" onclick="closeSheet('save')">
+  <div class="page-sheet" onclick="event.stopPropagation()" style="max-height:320px">
+    <div class="sheet-head">
+      <h2>Salvar proposta</h2>
+      <button class="sheet-close" onclick="closeSheet('save')">×</button>
+    </div>
+    <div class="sheet-body">
+      <div class="save-form">
+        <label>Nome do cliente</label>
+        <input type="text" id="clientName" placeholder="Ex: João Silva" onkeydown="if(event.key==='Enter')saveProposal()">
+        <button class="btn-gold" onclick="saveProposal()">Salvar</button>
+        <button class="btn-ghost" onclick="closeSheet('save')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHEET: PROPOSTAS -->
+<div class="page-overlay" id="sheetProposals" onclick="closeSheet('proposals')">
+  <div class="page-sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <h2>Propostas salvas</h2>
+      <button class="sheet-close" onclick="closeSheet('proposals')">×</button>
+    </div>
+    <div class="sheet-body" id="proposalsList"></div>
+  </div>
+</div>
+
+<!-- SHEET: ANALYTICS -->
+<div class="page-overlay" id="sheetAnalytics" onclick="closeSheet('analytics')">
+  <div class="page-sheet" onclick="event.stopPropagation()">
+    <div class="sheet-head">
+      <h2>Analytics</h2>
+      <button class="sheet-close" onclick="closeSheet('analytics')">×</button>
+    </div>
+    <div class="sheet-body" id="analyticsBody"></div>
+  </div>
+</div>
+
+<!-- EXPORT -->
+<div class="exp-overlay" id="expOverlay" onclick="closeExport()">
+  <div class="exp-box" onclick="event.stopPropagation()">
+    <div class="exp-head">
+      <h3>Exportar proposta</h3>
+      <button class="exp-close" onclick="closeExport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div id="pdfContent">
+      <div class="pdf-logo-row">
+        <svg height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 329.249999"><g fill="#1a1a18"><g transform="translate(124.527519, 208.535712)"><path d="M 176.4375 -126.234375 L 176.4375 -112.6875 L 39.734375 -12.46875 L 176.4375 -12.46875 L 176.4375 0 L 19.859375 0 L 19.859375 -13.546875 L 156.75 -113.59375 L 19.859375 -113.59375 L 19.859375 -126.234375 Z"/></g><g transform="translate(356.399942, 208.535712)"><path d="M 38.640625 -126.234375 L 97.15625 -53.09375 L 99.140625 -53.09375 L 157.65625 -126.234375 L 174.453125 -126.234375 L 104.390625 -39.734375 L 104.390625 0 L 91.921875 0 L 91.921875 -39.546875 L 21.859375 -126.234375 Z"/></g><g transform="translate(586.466482, 208.535712)"><path d="M 19.859375 -53.09375 L 134.1875 -53.09375 C 138.28125 -53.09375 142.128906 -53.90625 145.734375 -55.53125 C 149.347656 -57.15625 152.507812 -59.320312 155.21875 -62.03125 C 157.925781 -64.738281 160.0625 -67.957031 161.625 -71.6875 C 163.195312 -75.425781 163.984375 -79.34375 163.984375 -83.4375 C 163.984375 -87.644531 163.195312 -91.554688 161.625 -95.171875 C 160.0625 -98.785156 157.925781 -101.972656 155.21875 -104.734375 C 152.507812 -107.503906 149.347656 -109.671875 145.734375 -111.234375 C 142.128906 -112.804688 138.28125 -113.59375 134.1875 -113.59375 L 19.859375 -113.59375 L 19.859375 -126.234375 L 134.1875 -126.234375 C 139.957031 -126.234375 145.429688 -125.117188 150.609375 -122.890625 C 155.785156 -120.660156 160.269531 -117.585938 164.0625 -113.671875 C 167.863281 -109.765625 170.875 -105.222656 173.09375 -100.046875 C 175.320312 -94.867188 176.4375 -89.332031 176.4375 -83.4375 C 176.4375 -77.53125 175.320312 -71.988281 173.09375 -66.8125 C 170.875 -61.632812 167.863281 -57.085938 164.0625 -53.171875 C 160.269531 -49.265625 155.785156 -46.195312 150.609375 -43.96875 C 145.429688 -41.75 139.957031 -40.640625 134.1875 -40.640625 L 116.84375 -40.640625 L 172.46875 0 L 151.875 0 L 96.078125 -40.640625 L 32.328125 -40.640625 L 32.328125 0 L 19.859375 0 Z"/></g><g transform="translate(806.059078, 208.535712)"><path d="M 105.828125 -126.234375 L 175.171875 0 L 160.90625 0 L 98.0625 -114.3125 L 35.390625 0 L 21.125 0 L 90.484375 -126.234375 Z"/></g></g></svg>
+      </div>
+      <div class="pdf-line"></div>
+      <div class="pdf-section">Resumo do fluxo — entrada / período de obras</div>
+      <div id="pdfRows"></div>
+      <div class="pdf-total-row">
+        <span class="pdf-total-k">Total entrada (obras)</span>
+        <span class="pdf-total-v" id="pdfTot">—</span>
+      </div>
+      <div class="pdf-nota">Gerado por ZYRA · Inteligência de Fluxos Imobiliários</div>
+    </div>
+    <div class="exp-actions">
+      <button class="exp-btn" onclick="doExportImg()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Imagem
+      </button>
+      <button class="exp-btn primary" onclick="doExportPDF()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        PDF / Imprimir
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+var manual={},tab='price',dark=false;
+var PRAZOS=[{v:120,l:'120m',a:'10 anos'},{v:240,l:'240m',a:'20 anos'},{v:360,l:'360m',a:'30 anos'},{v:420,l:'420m',a:'35 anos'}];
+var proposals=JSON.parse(localStorage.getItem('zyra_props')||'[]');
+var lastState={ato:0,d30:0,d6090:0,chaves:0,qM:0,men:0,qS:0,sem:0,qA:0,anu:0,uM:0,uS:0,uA:0,tot:0,resta:0,entrada:0,fin:0};
+
+function g(id){return document.getElementById(id)}
+function pBRL(s){return parseFloat((s||'').replace(/\./g,'').replace(',','.'))||0}
+function toBRL(n){return(Math.round(n*100)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function fmtB(el){var r=el.value.replace(/\D/g,'');el.value=r?(parseInt(r)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}
+function sv(id,n){var el=g(id);if(el)el.value=n>0?(Math.round(n*100)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}):''}
+function sM(k){manual[k]=true}
+function cM(k){delete manual[k]}
+function updP(){var i=parseInt(g('prazo').value);g('prazoV').textContent=PRAZOS[i].l;g('prazoA').textContent=PRAZOS[i].a}
+function swTab(t){tab=t;g('btnPrice').className='tab-btn'+(t==='price'?' on':'');g('btnSAC').className='tab-btn'+(t==='sac'?' on':'');g('blkPrice').className='sim-block'+(t==='price'?' on':'');g('blkSAC').className='sim-block'+(t==='sac'?' on':'');calc()}
+function priceCalc(pv,n,r){if(!pv||!n||!r)return 0;var i=r/12;return pv*(i*Math.pow(1+i,n))/(Math.pow(1+i,n)-1)}
+function sacCalc(pv,n,r){if(!pv||!n||!r)return null;var i=r/12,a=pv/n;return{p1:a+pv*i,pn:a+(pv-(n-1)*a)*i}}
+
+function calc(){
+  var imovel=pBRL(g('valorImovel').value);
+  var pct=parseInt(g('pctEnt').value)/100;
+  var entrada=Math.round(imovel*pct*100)/100;
+  var saldo=Math.round((imovel-entrada)*100)/100;
+  g('hEnt').textContent=imovel?toBRL(entrada):'—';
+  g('hSaldo').textContent=imovel?toBRL(saldo):'—';
+  g('rImovel').textContent=imovel?toBRL(imovel):'—';
+  g('rEnt').textContent=entrada?toBRL(entrada):'—';
+  if(!manual['financ'])sv('financ',saldo);
+  var fin=pBRL(g('financ').value)||(saldo||0);
+  g('rFinanc').textContent=fin?toBRL(fin):'—';
+  var pi=parseInt(g('prazo').value),nm=PRAZOS[pi].v;
+  var tx=(parseFloat(g('taxa').value)||11.5)/100;
+  var pp=priceCalc(fin,nm,tx),sc=sacCalc(fin,nm,tx);
+  g('pPrice').textContent=pp?toBRL(pp)+'/mês':'—';
+  if(sc){g('sacP1').textContent=toBRL(sc.p1)+'/mês';g('sacPn').textContent=toBRL(sc.pn)+'/mês'}
+  else{g('sacP1').textContent='—';g('sacPn').textContent='—'}
+  var banco=tab==='price'?pp:(sc?sc.p1:0);
+  g('rBanco').textContent=banco?toBRL(banco)+'/mês':'—';
+  var ato=pBRL(g('ato').value),d30=pBRL(g('d30').value),d6090=pBRL(g('d6090').value),chaves=pBRL(g('chaves').value);
+  var qM=parseInt(g('qtdM').value)||0,qS=parseInt(g('qtdS').value),qA=parseInt(g('qtdA').value);
+  var fixos=ato+d30+d6090+chaves,resto=entrada-fixos;
+  var sem=pBRL(g('semestral').value),anu=pBRL(g('anual').value),men=pBRL(g('mensal').value);
+  if(!manual['semestral']&&qS>0){sem=Math.round(resto*0.2/qS*100)/100;sv('semestral',sem)}
+  if(!manual['anual']&&qA>0){anu=Math.round(resto*0.15/qA*100)/100;sv('anual',anu)}
+  var uS=qS>0?sem*qS:0,uA=qA>0?anu*qA:0;
+  if(!manual['mensal']&&qM>0){var para=resto-uS-uA;men=para>0?Math.round(para/qM*100)/100:0;sv('mensal',men>0?men:0)}
+  var uM=qM>0?men*qM:0;
+  var tot=fixos+uM+uS+uA,resta=Math.round((entrada-tot)*100)/100;
+  var pbar=entrada>0?Math.min(110,Math.round(tot/entrada*100)):0;
+  g('pfill').style.width=Math.min(100,pbar)+'%';
+  g('pfill').style.background=pbar>100?'#e05555':'#b07d4a';
+  g('pctH').textContent=pbar+'% da entrada alocada';
+  var rr=g('rResta');
+  rr.textContent=(resta<0?'–':'')+toBRL(Math.abs(resta));
+  rr.className='resta-val '+(Math.abs(resta)<1?'ok':resta<0?'over':'warn');
+  var items=[];
+  if(ato>0)items.push({l:'Ato',p:'assinatura',v:ato,c:'#b07d4a'});
+  if(d30>0)items.push({l:'30 dias',p:'30 dias',v:d30,c:'#b07d4a'});
+  if(d6090>0)items.push({l:'60/90 dias',p:'60–90 dias',v:d6090,c:'#b07d4a'});
+  if(qM>0&&men>0)items.push({l:'Mensais ('+qM+'×)',p:qM+' meses · '+toBRL(men)+'/mês',v:uM,c:'#2563eb'});
+  if(qS>0&&sem>0)items.push({l:'Semestrais ('+qS+'×)',p:qS*6+' meses · '+toBRL(sem)+'/sem.',v:uS,c:'#d97706'});
+  if(qA>0&&anu>0)items.push({l:'Anuais ('+qA+'×)',p:qA+' anos · '+toBRL(anu)+'/ano',v:uA,c:'#dc2626'});
+  if(chaves>0)items.push({l:'Única / chaves',p:'entrega',v:chaves,c:'#b07d4a'});
+  var fl=g('flowList');fl.innerHTML='';
+  items.forEach(function(it){
+    var pI=entrada>0?Math.round(it.v/entrada*100):0;
+    var d=document.createElement('div');d.className='flow-row';
+    d.innerHTML='<div class="fdot" style="background:'+it.c+'"></div><div class="fl">'+it.l+'<br><span class="fl-sub">'+it.p+'</span></div><div class="fr"><div class="fr-v">'+toBRL(it.v)+'</div><div class="fr-p">'+pI+'%</div></div>';
+    fl.appendChild(d);
+  });
+  if(items.length){var t=document.createElement('div');t.className='flow-total';t.innerHTML='<span style="font-size:10px;font-weight:600;color:var(--text2)">Total entrada</span><span style="font-size:11px;font-weight:600;color:var(--gold)">'+toBRL(tot)+'</span>';fl.appendChild(t)}
+  lastState={ato,d30,d6090,chaves,qM,men,qS,sem,qA,anu,uM,uS,uA,tot,resta,entrada,fin};
+}
+
+/* MOBILE TABS */
+var MTABS=['imovel','entrada','financ','resumo'];
+function showMTab(name){
+  MTABS.forEach(function(n){
+    var s=g('sec-'+n),nt=g('ntab-'+n);
+    if(s)s.className='card m-section'+(n===name?' on':'');
+    if(nt)nt.className='m-nav-tab'+(n===name?' on':'');
+  });
+}
+
+/* MENU */
+var menuOpen=false;
+function toggleMenu(){menuOpen=!menuOpen;g('dropdown').style.display=menuOpen?'block':'none';g('ddOverlay').classList.toggle('open',menuOpen)}
+function closeMenu(){menuOpen=false;g('dropdown').style.display='none';g('ddOverlay').classList.remove('open')}
+
+/* THEME */
+function toggleTheme(){
+  dark=!dark;
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  g('themeLabel').textContent=dark?'Modo claro':'Modo escuro';
+  var ico=g('themeIco');
+  if(dark){ico.innerHTML='<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'}
+  else{ico.innerHTML='<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/>'}
+}
+
+/* SHEETS */
+function openSheet(id){
+  if(id==='proposals')renderProposals();
+  if(id==='analytics')renderAnalytics();
+  g('sheet'+id.charAt(0).toUpperCase()+id.slice(1)).classList.add('open');
+}
+function closeSheet(id){g('sheet'+id.charAt(0).toUpperCase()+id.slice(1)).classList.remove('open')}
+
+/* SAVE */
+function saveProposal(){
+  var name=g('clientName').value.trim();
+  if(!name){g('clientName').focus();return}
+  var s=lastState;
+  proposals.unshift({id:Date.now(),name,date:new Date().toLocaleDateString('pt-BR'),imovel:s.entrada+(s.fin||0),entrada:s.entrada,fin:s.fin,tot:s.tot});
+  localStorage.setItem('zyra_props',JSON.stringify(proposals));
+  g('clientName').value='';
+  closeSheet('save');
+  showToast('Proposta de '+name+' salva!');
+}
+
+function renderProposals(){
+  var el=g('proposalsList');
+  if(!proposals.length){el.innerHTML='<div class="empty-msg">Nenhuma proposta salva ainda.</div>';return}
+  el.innerHTML=proposals.map(function(p,i){
+    return '<div class="prop-card"><div class="prop-top"><span class="prop-name">'+p.name+'</span><span class="prop-date">'+p.date+'</span></div>'
+      +'<div class="prop-vals"><div><div class="pv-k">Imóvel</div><div class="pv-v">'+toBRL(p.imovel)+'</div></div>'
+      +'<div><div class="pv-k">Entrada</div><div class="pv-v">'+toBRL(p.entrada)+'</div></div>'
+      +'<div><div class="pv-k">Financ.</div><div class="pv-v">'+toBRL(p.fin)+'</div></div>'
+      +'<div><div class="pv-k">Obras</div><div class="pv-v">'+toBRL(p.tot)+'</div></div></div>'
+      +'<button class="prop-del" onclick="deleteProposal('+i+')">Excluir</button></div>';
+  }).join('');
+}
+
+function deleteProposal(i){proposals.splice(i,1);localStorage.setItem('zyra_props',JSON.stringify(proposals));renderProposals()}
+
+function renderAnalytics(){
+  var el=g('analyticsBody');
+  var tot=proposals.length;
+  var vol=proposals.reduce(function(a,p){return a+(p.imovel||0)},0);
+  var med=tot?vol/tot:0;
+  var recent=proposals.slice(0,5);
+  el.innerHTML='<div class="an-grid">'
+    +'<div class="an-card"><div class="an-k">Propostas salvas</div><div class="an-v">'+tot+'</div><div class="an-sub">total</div></div>'
+    +'<div class="an-card"><div class="an-k">Valor médio</div><div class="an-v gold">'+(med?toBRL(med):'—')+'</div><div class="an-sub">por proposta</div></div>'
+    +'</div>'
+    +'<div class="an-card" style="margin-bottom:12px"><div class="an-k">Volume total</div><div class="an-v gold">'+(vol?toBRL(vol):'—')+'</div><div class="an-sub">em propostas salvas</div></div>'
+    +'<div class="an-list">'
+    +(recent.length?recent.map(function(p){return '<div class="an-list-item"><span class="an-li-name">'+p.name+' <span style="font-size:10px;color:var(--text3)">'+p.date+'</span></span><span class="an-li-val">'+toBRL(p.imovel)+'</span></div>'}).join('')
+    :'<div style="padding:14px;font-size:12px;color:var(--text3)">Nenhuma proposta ainda.</div>')
+    +'</div>';
+}
+
+/* TOAST */
+function showToast(msg){var t=g('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2800)}
+
+/* EXPORT */
+function buildPDF(){
+  var s=lastState,rows='';
+  if(s.ato>0)rows+='<div class="pdf-row"><span class="pdf-k">Ato (assinatura)</span><span class="pdf-v">'+toBRL(s.ato)+'</span></div>';
+  if(s.d30>0)rows+='<div class="pdf-row"><span class="pdf-k">30 dias</span><span class="pdf-v">'+toBRL(s.d30)+'</span></div>';
+  if(s.d6090>0)rows+='<div class="pdf-row"><span class="pdf-k">60 / 90 dias</span><span class="pdf-v">'+toBRL(s.d6090)+'</span></div>';
+  if(s.qM>0&&s.men>0)rows+='<div class="pdf-row"><span class="pdf-k">Mensais ('+s.qM+'×) · '+toBRL(s.men)+'/mês</span><span class="pdf-v g">'+toBRL(s.uM)+'</span></div>';
+  if(s.qS>0&&s.sem>0)rows+='<div class="pdf-row"><span class="pdf-k">Semestrais ('+s.qS+'×) · '+toBRL(s.sem)+'/sem.</span><span class="pdf-v g">'+toBRL(s.uS)+'</span></div>';
+  if(s.qA>0&&s.anu>0)rows+='<div class="pdf-row"><span class="pdf-k">Anuais ('+s.qA+'×) · '+toBRL(s.anu)+'/ano</span><span class="pdf-v g">'+toBRL(s.uA)+'</span></div>';
+  if(s.chaves>0)rows+='<div class="pdf-row"><span class="pdf-k">Única / chaves</span><span class="pdf-v">'+toBRL(s.chaves)+'</span></div>';
+  g('pdfRows').innerHTML=rows||'<div class="pdf-row"><span class="pdf-k">Nenhum dado inserido</span></div>';
+  g('pdfTot').textContent=s.tot?toBRL(s.tot):'—';
+}
+function openExport(){buildPDF();g('expOverlay').classList.add('open')}
+function closeExport(){g('expOverlay').classList.remove('open')}
+function doExportImg(){
+  html2canvas(g('pdfContent'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(c){
+    var a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='zyra-proposta.png';a.click();
+  });
+}
+function doExportPDF(){
+  html2canvas(g('pdfContent'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(c){
+    var img=c.toDataURL('image/png');
+    var w=window.open('');
+    w.document.write('<!DOCTYPE html><html><head><title>ZYRA — Proposta</title><style>*{margin:0;padding:0}body{background:#fff}img{width:100%;display:block}@media print{body{margin:0}}</style></head><body><img src="'+img+'"/><script>setTimeout(function(){window.print()},500);<\/script></body></html>');
+    w.document.close();
+  });
+}
+
+// Service Worker
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+
+updP();calc();
+</script>
+</body>
+</html>
