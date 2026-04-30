@@ -1,13 +1,11 @@
-const CACHE = 'zyra-v2';
+const CACHE = 'zyra-v3';
 const FILES = [
   './zyra_calculadora_pwa.html',
   './manifest.json'
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(FILES))
-  );
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
   self.skipWaiting();
 });
 

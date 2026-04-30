@@ -31,11 +31,10 @@
   --resta-ok:#2ecc8a;--resta-warn:#e8a958;--resta-over:#e05555;
   --modal-bg:#0e2420;--overlay:rgba(0,0,0,.7);
 }
-
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;font-family:system-ui,-apple-system,'Helvetica Neue',sans-serif;font-size:13px;color:var(--text);background:var(--bg);transition:background .25s,color .25s}
 
-/* ===== HEADER ===== */
+/* HEADER */
 .z-header{background:var(--card);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;transition:background .25s,border-color .25s;position:sticky;top:0;z-index:50}
 .z-logo{display:flex;flex-direction:column;gap:3px;cursor:default}
 .z-logo-sub{font-size:7.5px;letter-spacing:.22em;color:var(--gold);font-weight:500;text-transform:uppercase}
@@ -44,7 +43,7 @@ html,body{height:100%;font-family:system-ui,-apple-system,'Helvetica Neue',sans-
 .z-btn:hover{border-color:var(--gold);color:var(--gold)}
 .z-btn svg{width:13px;height:13px;flex-shrink:0}
 
-/* ===== MOBILE NAV TABS ===== */
+/* MOBILE NAV */
 .m-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);z-index:50;padding-bottom:var(--safe-bottom)}
 .m-nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;font-size:10px;color:var(--text3);cursor:pointer;gap:3px;border:none;background:none;font-family:inherit;transition:color .15s}
 .m-nav-tab.on{color:var(--gold)}
@@ -52,25 +51,17 @@ html,body{height:100%;font-family:system-ui,-apple-system,'Helvetica Neue',sans-
 @media(max-width:640px){
   .m-nav{display:flex}
   body{padding-bottom:calc(60px + var(--safe-bottom))}
-}
-
-/* ===== SECTIONS (mobile) ===== */
-.m-section{display:block}
-@media(max-width:640px){
   .m-section{display:none}
   .m-section.on{display:block}
 }
 
-/* ===== LAYOUT ===== */
+/* LAYOUT */
 .z-wrap{max-width:980px;margin:0 auto;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
 .left-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
 .right-col{width:226px;flex-shrink:0;position:sticky;top:62px}
-@media(max-width:640px){
-  .z-wrap{flex-direction:column;padding:10px 12px}
-  .right-col{width:100%;position:static}
-}
+@media(max-width:640px){.z-wrap{flex-direction:column;padding:10px 12px}.right-col{width:100%;position:static}}
 
-/* ===== CARDS ===== */
+/* CARDS */
 .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;transition:background .25s,border-color .25s}
 .card-title{font-size:9px;font-weight:600;letter-spacing:.13em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -88,7 +79,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .sep{height:1px;background:var(--border);margin:10px 0}
 .sub-title{font-size:9px;font-weight:600;letter-spacing:.1em;color:var(--sub-title);text-transform:uppercase;margin-bottom:8px}
 
-/* ===== TABS ===== */
+/* TABS */
 .tabs{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:10px}
 .tab-btn{flex:1;height:32px;border:none;background:var(--tab-idle-bg);color:var(--tab-idle-txt);font-size:12px;cursor:pointer;font-family:inherit;font-weight:400;transition:all .15s}
 .tab-btn.on{background:var(--tab-active-bg);color:var(--tab-active-txt);font-weight:600}
@@ -98,7 +89,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .sim-k{font-size:11px;color:var(--text2)}
 .sim-v{font-size:14px;font-weight:600;color:var(--text)}
 
-/* ===== RIGHT PANEL ===== */
+/* RIGHT PANEL */
 .r-metric{margin-bottom:8px}
 .r-label{font-size:10px;color:var(--text2);margin-bottom:2px}
 .r-val{font-size:14px;font-weight:600;color:var(--text)}
@@ -109,9 +100,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .resta-box{background:var(--bg);border-radius:6px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--border)}
 .resta-label{font-size:10px;color:var(--text2);margin-bottom:2px}
 .resta-val{font-size:18px;font-weight:600}
-.resta-val.ok{color:var(--resta-ok)}
-.resta-val.warn{color:var(--resta-warn)}
-.resta-val.over{color:var(--resta-over)}
+.resta-val.ok{color:var(--resta-ok)}.resta-val.warn{color:var(--resta-warn)}.resta-val.over{color:var(--resta-over)}
 .flow-sep{height:1px;background:var(--border);margin:8px 0}
 .flow-row{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--border)}
 .flow-row:last-child{border-bottom:none}
@@ -126,7 +115,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .banco-k{font-size:11px;color:var(--text2)}
 .banco-v{font-size:12px;font-weight:600;color:var(--text)}
 
-/* ===== DROPDOWN ===== */
+/* DROPDOWN */
 .dd-overlay{display:none;position:fixed;inset:0;z-index:100}
 .dd-overlay.open{display:block}
 .dropdown{position:fixed;top:52px;right:16px;background:var(--modal-bg);border:1px solid var(--border);border-radius:10px;min-width:230px;overflow:hidden;z-index:101;box-shadow:0 8px 32px rgba(0,0,0,.15);display:none}
@@ -137,7 +126,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .dd-item svg{width:14px;height:14px;color:var(--gold);flex-shrink:0}
 .dd-sep{height:1px;background:var(--border)}
 
-/* ===== SHEETS ===== */
+/* SHEETS */
 .page-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:200;align-items:flex-end;justify-content:center}
 .page-overlay.open{display:flex}
 .page-sheet{background:var(--modal-bg);border-radius:16px 16px 0 0;width:100%;max-width:680px;max-height:85vh;display:flex;flex-direction:column;overflow:hidden}
@@ -146,7 +135,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .sheet-close{background:none;border:none;color:var(--text2);cursor:pointer;font-size:22px;line-height:1;padding:0 2px}
 .sheet-body{flex:1;overflow-y:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}
 
-/* ===== SAVE FORM ===== */
+/* SAVE FORM */
 .save-form label{font-size:11px;color:var(--text2);display:block;margin-bottom:4px}
 .save-form input{width:100%;height:40px;padding:0 10px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--text);font-size:14px;font-family:inherit;margin-bottom:10px;-webkit-appearance:none}
 .save-form input:focus{outline:none;border-color:var(--gold)}
@@ -154,7 +143,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .btn-gold:hover{background:var(--gold-h)}
 .btn-ghost{width:100%;height:38px;background:transparent;border:1px solid var(--border);border-radius:7px;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;margin-top:6px}
 
-/* ===== PROPOSAL CARDS ===== */
+/* PROPOSAL CARDS */
 .prop-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:8px}
 .prop-card:last-child{margin-bottom:0}
 .prop-top{display:flex;justify-content:space-between;margin-bottom:6px}
@@ -167,7 +156,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .prop-del:hover{color:var(--resta-over)}
 .empty-msg{text-align:center;padding:32px 0;color:var(--text3);font-size:12px}
 
-/* ===== ANALYTICS ===== */
+/* ANALYTICS */
 .an-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .an-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px}
 .an-k{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
@@ -180,7 +169,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .an-li-name{font-size:12px;color:var(--text)}
 .an-li-val{font-size:12px;font-weight:600;color:var(--gold)}
 
-/* ===== EXPORT ===== */
+/* EXPORT */
 .exp-overlay{display:none;position:fixed;inset:0;background:var(--overlay);z-index:300;align-items:center;justify-content:center;padding:16px}
 .exp-overlay.open{display:flex}
 .exp-box{background:#fff;border-radius:12px;width:100%;max-width:460px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.2);max-height:90vh;display:flex;flex-direction:column}
@@ -209,7 +198,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .exp-btn.primary:hover{background:#9a6a38}
 .exp-btn svg{width:13px;height:13px}
 
-/* ===== TOAST ===== */
+/* TOAST */
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--card);padding:9px 18px;border-radius:20px;font-size:12px;font-weight:500;opacity:0;transition:all .25s;pointer-events:none;z-index:999;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(min-width:641px){.toast{bottom:24px}}
@@ -258,7 +247,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </div>
 </div>
 
-<!-- MAIN WRAP -->
+<!-- MAIN -->
 <div class="z-wrap">
 <div class="left-col">
 
@@ -289,8 +278,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <div class="field"><label>30 dias</label><input type="text" id="d30" placeholder="R$ 0,00" oninput="fmtB(this);sM('d30');calc()" inputmode="numeric"></div>
     </div>
     <div class="grid2" style="margin-bottom:10px">
-      <div class="field"><label>60 / 90 dias <span style="color:var(--text3)">(opc.)</span></label><input type="text" id="d6090" placeholder="R$ 0,00" oninput="fmtB(this);sM('d6090');calc()" inputmode="numeric"></div>
-      <div class="field"><label>Única / chaves</label><input type="text" id="chaves" placeholder="R$ 0,00" oninput="fmtB(this);sM('chaves');calc()" inputmode="numeric"></div>
+      <div class="field"><label>60 dias</label><input type="text" id="d6090" placeholder="R$ 0,00" oninput="fmtB(this);sM('d6090');calc()" inputmode="numeric"></div>
+      <div class="field"><label>90 dias</label><input type="text" id="d90" placeholder="R$ 0,00" oninput="fmtB(this);sM('d90');calc()" inputmode="numeric"></div>
     </div>
     <div class="sep"></div>
     <div class="sub-title">Parcelas mensais</div>
@@ -315,6 +304,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
         <div class="slider-wrap"><input type="range" id="qtdA" min="0" max="5" step="1" value="0" oninput="g('anuV').textContent=this.value;cM('anual');calc()"><span class="sv" id="anuV">0</span></div>
       </div>
       <div class="field"><label>Valor por anual</label><input type="text" id="anual" placeholder="automático" oninput="fmtB(this);sM('anual');calc()" inputmode="numeric"></div>
+    </div>
+    <div class="sep"></div>
+    <div class="grid2">
+      <div class="field"><label>Única / chaves</label><input type="text" id="chaves" placeholder="R$ 0,00" oninput="fmtB(this);sM('chaves');calc()" inputmode="numeric"></div>
     </div>
   </div>
 
@@ -368,7 +361,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="banco-row"><span class="banco-k">Parcela banco (est.)</span><span class="banco-v" id="rBanco">—</span></div>
   </div>
 </div>
-
 </div><!-- end z-wrap -->
 
 <!-- MOBILE BOTTOM NAV -->
@@ -412,10 +404,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <!-- SHEET: PROPOSTAS -->
 <div class="page-overlay" id="sheetProposals" onclick="closeSheet('proposals')">
   <div class="page-sheet" onclick="event.stopPropagation()">
-    <div class="sheet-head">
-      <h2>Propostas salvas</h2>
-      <button class="sheet-close" onclick="closeSheet('proposals')">×</button>
-    </div>
+    <div class="sheet-head"><h2>Propostas salvas</h2><button class="sheet-close" onclick="closeSheet('proposals')">×</button></div>
     <div class="sheet-body" id="proposalsList"></div>
   </div>
 </div>
@@ -423,10 +412,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <!-- SHEET: ANALYTICS -->
 <div class="page-overlay" id="sheetAnalytics" onclick="closeSheet('analytics')">
   <div class="page-sheet" onclick="event.stopPropagation()">
-    <div class="sheet-head">
-      <h2>Analytics</h2>
-      <button class="sheet-close" onclick="closeSheet('analytics')">×</button>
-    </div>
+    <div class="sheet-head"><h2>Analytics</h2><button class="sheet-close" onclick="closeSheet('analytics')">×</button></div>
     <div class="sheet-body" id="analyticsBody"></div>
   </div>
 </div>
@@ -441,6 +427,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div id="pdfContent">
       <div class="pdf-logo-row">
         <svg height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1125 329.249999"><g fill="#1a1a18"><g transform="translate(124.527519, 208.535712)"><path d="M 176.4375 -126.234375 L 176.4375 -112.6875 L 39.734375 -12.46875 L 176.4375 -12.46875 L 176.4375 0 L 19.859375 0 L 19.859375 -13.546875 L 156.75 -113.59375 L 19.859375 -113.59375 L 19.859375 -126.234375 Z"/></g><g transform="translate(356.399942, 208.535712)"><path d="M 38.640625 -126.234375 L 97.15625 -53.09375 L 99.140625 -53.09375 L 157.65625 -126.234375 L 174.453125 -126.234375 L 104.390625 -39.734375 L 104.390625 0 L 91.921875 0 L 91.921875 -39.546875 L 21.859375 -126.234375 Z"/></g><g transform="translate(586.466482, 208.535712)"><path d="M 19.859375 -53.09375 L 134.1875 -53.09375 C 138.28125 -53.09375 142.128906 -53.90625 145.734375 -55.53125 C 149.347656 -57.15625 152.507812 -59.320312 155.21875 -62.03125 C 157.925781 -64.738281 160.0625 -67.957031 161.625 -71.6875 C 163.195312 -75.425781 163.984375 -79.34375 163.984375 -83.4375 C 163.984375 -87.644531 163.195312 -91.554688 161.625 -95.171875 C 160.0625 -98.785156 157.925781 -101.972656 155.21875 -104.734375 C 152.507812 -107.503906 149.347656 -109.671875 145.734375 -111.234375 C 142.128906 -112.804688 138.28125 -113.59375 134.1875 -113.59375 L 19.859375 -113.59375 L 19.859375 -126.234375 L 134.1875 -126.234375 C 139.957031 -126.234375 145.429688 -125.117188 150.609375 -122.890625 C 155.785156 -120.660156 160.269531 -117.585938 164.0625 -113.671875 C 167.863281 -109.765625 170.875 -105.222656 173.09375 -100.046875 C 175.320312 -94.867188 176.4375 -89.332031 176.4375 -83.4375 C 176.4375 -77.53125 175.320312 -71.988281 173.09375 -66.8125 C 170.875 -61.632812 167.863281 -57.085938 164.0625 -53.171875 C 160.269531 -49.265625 155.785156 -46.195312 150.609375 -43.96875 C 145.429688 -41.75 139.957031 -40.640625 134.1875 -40.640625 L 116.84375 -40.640625 L 172.46875 0 L 151.875 0 L 96.078125 -40.640625 L 32.328125 -40.640625 L 32.328125 0 L 19.859375 0 Z"/></g><g transform="translate(806.059078, 208.535712)"><path d="M 105.828125 -126.234375 L 175.171875 0 L 160.90625 0 L 98.0625 -114.3125 L 35.390625 0 L 21.125 0 L 90.484375 -126.234375 Z"/></g></g></svg>
+        <span class="pdf-sub" style="margin-left:10px">Inteligência de Fluxos Imobiliários</span>
+      </div>
+      <div class="pdf-line"></div>
+      <div id="pdfHeaderVals" style="display:flex;gap:28px;margin-bottom:14px">
+        <div><div style="font-size:8px;font-weight:600;letter-spacing:.12em;color:#b07d4a;text-transform:uppercase;margin-bottom:3px">Imóvel</div><div style="font-size:13px;font-weight:700;color:#1a1a18" id="pdfHImovel">—</div></div>
+        <div><div style="font-size:8px;font-weight:600;letter-spacing:.12em;color:#b07d4a;text-transform:uppercase;margin-bottom:3px">Entrada</div><div style="font-size:13px;font-weight:700;color:#1a1a18" id="pdfHEntrada">—</div><div style="font-size:9px;color:#b07d4a;font-weight:600;margin-top:1px" id="pdfHPct"></div></div>
+        <div><div style="font-size:8px;font-weight:600;letter-spacing:.12em;color:#b07d4a;text-transform:uppercase;margin-bottom:3px">Financ.</div><div style="font-size:13px;font-weight:700;color:#1a1a18" id="pdfHFinanc">—</div></div>
       </div>
       <div class="pdf-line"></div>
       <div class="pdf-section">Resumo do fluxo — entrada / período de obras</div>
@@ -470,8 +463,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <script>
 var manual={},tab='price',dark=false;
 var PRAZOS=[{v:120,l:'120m',a:'10 anos'},{v:240,l:'240m',a:'20 anos'},{v:360,l:'360m',a:'30 anos'},{v:420,l:'420m',a:'35 anos'}];
-var proposals=JSON.parse(localStorage.getItem('zyra_props')||'[]');
-var lastState={ato:0,d30:0,d6090:0,chaves:0,qM:0,men:0,qS:0,sem:0,qA:0,anu:0,uM:0,uS:0,uA:0,tot:0,resta:0,entrada:0,fin:0};
+var proposals=[];
+var lastState={ato:0,d30:0,d6090:0,d90:0,chaves:0,qM:0,men:0,qS:0,sem:0,qA:0,anu:0,uM:0,uS:0,uA:0,tot:0,resta:0,entrada:0,fin:0};
 
 function g(id){return document.getElementById(id)}
 function pBRL(s){return parseFloat((s||'').replace(/\./g,'').replace(',','.'))||0}
@@ -505,9 +498,9 @@ function calc(){
   else{g('sacP1').textContent='—';g('sacPn').textContent='—'}
   var banco=tab==='price'?pp:(sc?sc.p1:0);
   g('rBanco').textContent=banco?toBRL(banco)+'/mês':'—';
-  var ato=pBRL(g('ato').value),d30=pBRL(g('d30').value),d6090=pBRL(g('d6090').value),chaves=pBRL(g('chaves').value);
+  var ato=pBRL(g('ato').value),d30=pBRL(g('d30').value),d6090=pBRL(g('d6090').value),d90=pBRL(g('d90').value),chaves=pBRL(g('chaves').value);
   var qM=parseInt(g('qtdM').value)||0,qS=parseInt(g('qtdS').value),qA=parseInt(g('qtdA').value);
-  var fixos=ato+d30+d6090+chaves,resto=entrada-fixos;
+  var fixos=ato+d30+d6090+d90+chaves,resto=entrada-fixos;
   var sem=pBRL(g('semestral').value),anu=pBRL(g('anual').value),men=pBRL(g('mensal').value);
   if(!manual['semestral']&&qS>0){sem=Math.round(resto*0.2/qS*100)/100;sv('semestral',sem)}
   if(!manual['anual']&&qA>0){anu=Math.round(resto*0.15/qA*100)/100;sv('anual',anu)}
@@ -525,7 +518,8 @@ function calc(){
   var items=[];
   if(ato>0)items.push({l:'Ato',p:'assinatura',v:ato,c:'#b07d4a'});
   if(d30>0)items.push({l:'30 dias',p:'30 dias',v:d30,c:'#b07d4a'});
-  if(d6090>0)items.push({l:'60/90 dias',p:'60–90 dias',v:d6090,c:'#b07d4a'});
+  if(d6090>0)items.push({l:'60 dias',p:'60 dias',v:d6090,c:'#b07d4a'});
+  if(d90>0)items.push({l:'90 dias',p:'90 dias',v:d90,c:'#b07d4a'});
   if(qM>0&&men>0)items.push({l:'Mensais ('+qM+'×)',p:qM+' meses · '+toBRL(men)+'/mês',v:uM,c:'#2563eb'});
   if(qS>0&&sem>0)items.push({l:'Semestrais ('+qS+'×)',p:qS*6+' meses · '+toBRL(sem)+'/sem.',v:uS,c:'#d97706'});
   if(qA>0&&anu>0)items.push({l:'Anuais ('+qA+'×)',p:qA+' anos · '+toBRL(anu)+'/ano',v:uA,c:'#dc2626'});
@@ -538,7 +532,7 @@ function calc(){
     fl.appendChild(d);
   });
   if(items.length){var t=document.createElement('div');t.className='flow-total';t.innerHTML='<span style="font-size:10px;font-weight:600;color:var(--text2)">Total entrada</span><span style="font-size:11px;font-weight:600;color:var(--gold)">'+toBRL(tot)+'</span>';fl.appendChild(t)}
-  lastState={ato,d30,d6090,chaves,qM,men,qS,sem,qA,anu,uM,uS,uA,tot,resta,entrada,fin};
+  lastState={ato,d30,d6090,d90,chaves,qM,men,qS,sem,qA,anu,uM,uS,uA,tot,resta,entrada,fin};
 }
 
 /* MOBILE TABS */
@@ -546,7 +540,7 @@ var MTABS=['imovel','entrada','financ','resumo'];
 function showMTab(name){
   MTABS.forEach(function(n){
     var s=g('sec-'+n),nt=g('ntab-'+n);
-    if(s)s.className='card m-section'+(n===name?' on':'');
+    if(s){s.className=s.className.replace(' on','');if(n===name)s.className+=' on'}
     if(nt)nt.className='m-nav-tab'+(n===name?' on':'');
   });
 }
@@ -579,8 +573,9 @@ function saveProposal(){
   var name=g('clientName').value.trim();
   if(!name){g('clientName').focus();return}
   var s=lastState;
-  proposals.unshift({id:Date.now(),name,date:new Date().toLocaleDateString('pt-BR'),imovel:s.entrada+(s.fin||0),entrada:s.entrada,fin:s.fin,tot:s.tot});
-  localStorage.setItem('zyra_props',JSON.stringify(proposals));
+  var prop={id:Date.now(),name:name,date:new Date().toLocaleDateString('pt-BR'),imovel:s.entrada+(s.fin||0),entrada:s.entrada,fin:s.fin,tot:s.tot};
+  proposals.unshift(prop);
+  idbSave(proposals);
   g('clientName').value='';
   closeSheet('save');
   showToast('Proposta de '+name+' salva!');
@@ -599,7 +594,7 @@ function renderProposals(){
   }).join('');
 }
 
-function deleteProposal(i){proposals.splice(i,1);localStorage.setItem('zyra_props',JSON.stringify(proposals));renderProposals()}
+function deleteProposal(i){proposals.splice(i,1);idbSave(proposals);renderProposals()}
 
 function renderAnalytics(){
   var el=g('analyticsBody');
@@ -624,9 +619,16 @@ function showToast(msg){var t=g('toast');t.textContent=msg;t.classList.add('show
 /* EXPORT */
 function buildPDF(){
   var s=lastState,rows='';
+  var imovelVal=s.entrada+(s.fin||0);
+  var pctEnt=imovelVal>0?Math.round(s.entrada/imovelVal*100):0;
+  g('pdfHImovel').textContent=imovelVal?toBRL(imovelVal):'—';
+  g('pdfHEntrada').textContent=s.entrada?toBRL(s.entrada):'—';
+  g('pdfHPct').textContent=pctEnt?pctEnt+'% de entrada':'';
+  g('pdfHFinanc').textContent=s.fin?toBRL(s.fin):'—';
   if(s.ato>0)rows+='<div class="pdf-row"><span class="pdf-k">Ato (assinatura)</span><span class="pdf-v">'+toBRL(s.ato)+'</span></div>';
   if(s.d30>0)rows+='<div class="pdf-row"><span class="pdf-k">30 dias</span><span class="pdf-v">'+toBRL(s.d30)+'</span></div>';
-  if(s.d6090>0)rows+='<div class="pdf-row"><span class="pdf-k">60 / 90 dias</span><span class="pdf-v">'+toBRL(s.d6090)+'</span></div>';
+  if(s.d6090>0)rows+='<div class="pdf-row"><span class="pdf-k">60 dias</span><span class="pdf-v">'+toBRL(s.d6090)+'</span></div>';
+  if(s.d90>0)rows+='<div class="pdf-row"><span class="pdf-k">90 dias</span><span class="pdf-v">'+toBRL(s.d90)+'</span></div>';
   if(s.qM>0&&s.men>0)rows+='<div class="pdf-row"><span class="pdf-k">Mensais ('+s.qM+'×) · '+toBRL(s.men)+'/mês</span><span class="pdf-v g">'+toBRL(s.uM)+'</span></div>';
   if(s.qS>0&&s.sem>0)rows+='<div class="pdf-row"><span class="pdf-k">Semestrais ('+s.qS+'×) · '+toBRL(s.sem)+'/sem.</span><span class="pdf-v g">'+toBRL(s.uS)+'</span></div>';
   if(s.qA>0&&s.anu>0)rows+='<div class="pdf-row"><span class="pdf-k">Anuais ('+s.qA+'×) · '+toBRL(s.anu)+'/ano</span><span class="pdf-v g">'+toBRL(s.uA)+'</span></div>';
@@ -644,19 +646,49 @@ function doExportImg(){
 function doExportPDF(){
   html2canvas(g('pdfContent'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(function(c){
     var img=c.toDataURL('image/png');
-    var w=window.open('');
-    w.document.write('<!DOCTYPE html><html><head><title>ZYRA — Proposta</title><style>*{margin:0;padding:0}body{background:#fff}img{width:100%;display:block}@media print{body{margin:0}}</style></head><body><img src="'+img+'"/><script>setTimeout(function(){window.print()},500);<\/script></body></html>');
-    w.document.close();
+    var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZYRA — Proposta</title><style>*{margin:0;padding:0}body{background:#fff}img{width:100%;display:block}@media print{@page{margin:0}body{margin:0}}</style></head><body><img src="'+img+'"/><script>window.onload=function(){setTimeout(function(){window.print()},600);}<\/script></body></html>';
+    var blob=new Blob([html],{type:'text/html'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.target='_blank';a.rel='noopener';
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},1000);
   });
 }
 
-// Service Worker
+/* IndexedDB */
+var DB_NAME='zyra_db',DB_VER=1,DB_STORE='proposals',_db=null;
+function idbOpen(cb){
+  if(_db){cb(_db);return}
+  var req=indexedDB.open(DB_NAME,DB_VER);
+  req.onupgradeneeded=function(e){e.target.result.createObjectStore(DB_STORE,{keyPath:'id'})};
+  req.onsuccess=function(e){_db=e.target.result;cb(_db)};
+  req.onerror=function(){};
+}
+function idbSave(data){
+  idbOpen(function(db){
+    var tx=db.transaction(DB_STORE,'readwrite'),st=tx.objectStore(DB_STORE);
+    st.clear();
+    data.forEach(function(p){st.put(p)});
+  });
+}
+function idbLoad(cb){
+  idbOpen(function(db){
+    var tx=db.transaction(DB_STORE,'readonly');
+    var req=tx.objectStore(DB_STORE).getAll();
+    req.onsuccess=function(e){var all=e.target.result||[];all.sort(function(a,b){return b.id-a.id});cb(all)};
+    req.onerror=function(){cb([])};
+  });
+}
+
+/* Service Worker */
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
 
+idbLoad(function(saved){proposals=saved;});
 updP();calc();
 </script>
 </body>
